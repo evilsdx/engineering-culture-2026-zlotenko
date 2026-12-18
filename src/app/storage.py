@@ -37,9 +37,7 @@ class ItemStorage:
         if item is None:
             return None
 
-        updated = item.model_copy(
-            update=payload.model_dump(exclude_unset=True, exclude_none=True)
-        )
+        updated = item.model_copy(update=payload.model_dump(exclude_unset=True, exclude_none=True))
         self._items[item_id] = updated
         return updated
 
