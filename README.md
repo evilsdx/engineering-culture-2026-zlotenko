@@ -18,3 +18,5 @@
 git clone https://github.com/evilsdx/engineering-culture-2026-zlotenko.git
 cd engineering-culture-2026-zlotenko
 make run
+
+Перевірки запускаються командами `make test` і `make lint`. Налаштування можна зберегти у файлі `.env`; не додавай його до Git.
