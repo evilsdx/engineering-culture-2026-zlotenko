@@ -1,3 +1,5 @@
+[![CI](https://github.com/evilsdx/engineering-culture-2026-zlotenko/actions/workflows/ci.yml/badge.svg)](https://github.com/evilsdx/engineering-culture-2026-zlotenko/actions/workflows/ci.yml)
+
 # Черга на консультацію
 
 Черга на консультацію — вебсервіс для людей, які хочуть подати заявку на консультацію, та консультанта, який переглядає чергу. Користувач може створити заявку, побачити її у списку й відкрити окремий запис. У кожної заявки є назва, опис і статус. Для прикладів використовуються лише вигадані дані.

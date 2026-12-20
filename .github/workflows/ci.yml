@@ -1,23 +1,17 @@
-# Пайплайн проєкту: лінтер, тести і збірка звіту покриття.
-# Ганяється на кожен pull request і на кожен push у main.
-#
-# Команди йдуть через Makefile, а не прямими викликами: та сама `make test`
-# працює у вас локально і в ранері, тому червоний пайплайн відтворюється однією
-# командою, а не здогадками.
-#
-# Обов'язковими в required status checks стоять lint і test. Job build злиття не
-# блокує: він збирає звіт покриття, а на ЛР6 туди ж приїде складання образу.
-
 name: CI
 
 on:
   push:
     branches: [main]
+  pull_request:
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
+      - name: Забрати код
+        uses: actions/checkout@v7
+
       - name: Поставити Python
         uses: actions/setup-python@v7
         with:
@@ -40,7 +34,6 @@ jobs:
           cache: pip
 
       - name: Тести
-        continue-on-error: true
         run: make test
 
   build:
