@@ -79,3 +79,23 @@ def test_repeated_delete_returns_404():
 
     assert client.delete(f"/items/{item_id}").status_code == 204
     assert client.delete(f"/items/{item_id}").status_code == 404
+
+
+def test_description_over_2000_characters_is_rejected():
+    storage.clear()
+    long_description = "x" * 2001
+
+    created = client.post(
+        "/items",
+        json={"title": "Заявка", "description": long_description},
+    )
+    assert created.status_code == 422
+
+    item = client.post("/items", json={"title": "Заявка"})
+    item_id = item.json()["id"]
+
+    updated = client.patch(
+        f"/items/{item_id}",
+        json={"description": long_description},
+    )
+    assert updated.status_code == 422
