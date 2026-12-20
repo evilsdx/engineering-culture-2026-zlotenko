@@ -127,9 +127,7 @@ async def log_requests(request: Request, call_next) -> Response:
 def get_metrics() -> dict[str, object]:
     sorted_durations = sorted(durations_ms)
     p95_index = max(0, math.ceil(0.95 * len(sorted_durations)) - 1)
-    duration_ms_p95 = (
-        round(sorted_durations[p95_index], 2) if sorted_durations else 0
-    )
+    duration_ms_p95 = round(sorted_durations[p95_index], 2) if sorted_durations else 0
 
     return {
         "requests_total": requests_total,
