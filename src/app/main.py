@@ -149,11 +149,16 @@ def health() -> dict[str, str]:
 def list_items(
     status: ItemStatus | None = None,
     sort: str = "created_at",
+    q: str | None = None,
 ) -> list[Item]:
     items = storage.list_all()
 
     if status is not None:
         items = [item for item in items if item.status == status]
+
+    query = q.strip().casefold() if q else ""
+    if query:
+        items = [item for item in items if query in item.title.casefold()]
 
     newest_first = sort.startswith("-")
     field = sort.lstrip("-")
